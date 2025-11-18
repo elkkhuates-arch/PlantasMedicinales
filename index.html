@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantas Medicinales - ¿Sabías que?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background:url("https://a-static.besthdwallpaper.com/forest-minimalist-wallpaper-3000x2000-81073_42.jpg") no-repeat center/cover fixed;
+    }
+
+    /* ---------------- HEADER ---------------- */
+    header {
+      background: #e6ccff;
+      color: #4a2e70;
+      text-align: center;
+      padding: 25px;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .header-hoja {
+      position: absolute;
+      top: 5px;
+      width: 150px;
+      z-index: 10;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .header-hoja.left { left: 15px; }
+    .header-hoja.right { right: 15px; }
+
+    /* ---------------- GRID CARDS ---------------- */
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: 0.3s;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .card:hover { transform: translateY(-8px); }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .card h2 {
+      margin: 0;
+      color: #3fa06b;
+    }
+
+    /* ---------------- POPUP ---------------- */
+    .sabias-que {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 400px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      z-index: 1000;
+      background: white;
+    }
+
+    .sabias-que ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .sabias-que .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* --- PÉTALOS DE CEREZO --- */
+    .petal {
+      position: fixed;
+      top: -10px;
+      background-image: url('https://pngimg.com/uploads/sakura/sakura_PNG8.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      width: 25px;
+      height: 25px;
+      z-index: 999;
+      animation: fall linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    .footer-elements {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .gato-bailando {
+      width: 250px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .creado-por {
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 0 8px rgba(0,0,0,0.4);
+      margin-top: 10px;
+    }
+
+    /* ---------------- RESPONSIVE ---------------- */
+    @media (max-width: 600px) {
+      .container { grid-template-columns: 1fr; }
+      .card img { height: auto; }
+      .gato-bailando { width: 180px; }
+      .creado-por { font-size: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://i.pinimg.com/736x/f5/4b/ba/f54bba67b1dcbe6499da5559e5dce5c8.jpg" class="header-hoja left">
+  Plantas Medicinales - ¿Sabías que?
+  <img src="https://i.pinimg.com/736x/f5/4b/ba/f54bba67b1dcbe6499da5559e5dce5c8.jpg" class="header-hoja right">
+</header>
+
+<div class="container">
+  <!-- CARD MANZANILLA -->
+  <div class="card" onclick="toggleInfo('manzanilla')">
+    <img src="https://media.admagazine.com/photos/6486ce9afa2d32627ec10acf/4:3/w_3000,h_2250,c_limit/manzanilla-para-plantas.jpg" alt="Manzanilla">
+    <h2>Manzanilla</h2>
+    <div class="sabias-que" id="manzanilla" style="background:#fff7b3;">
+      <span class="close" onclick="closeInfo('manzanilla', event)">&times;</span>
+      <ul>
+        <li>Ayuda a calmar los nervios.</li>
+        <li>Mejora la digestión.</li>
+        <li>Alivia dolores menstruales.</li>
+        <li>Ayuda a dormir.</li>
+        <li>Reduce inflamaciones.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD LAVANDA -->
+  <div class="card" onclick="toggleInfo('lavanda')">
+    <img src="https://i.pinimg.com/736x/69/9e/46/699e46871fb200aed0e195876fab9b41.jpg" alt="Lavanda">
+    <h2>Lavanda</h2>
+    <div class="sabias-que" id="lavanda" style="background:#e6ccff;">
+      <span class="close" onclick="closeInfo('lavanda', event)">&times;</span>
+      <ul>
+        <li>Relaja naturalmente.</li>
+        <li>Mejora el sueño.</li>
+        <li>Disminuye la ansiedad.</li>
+        <li>Aromaterapia efectiva.</li>
+        <li>Reduce dolores de cabeza.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD MENTA -->
+  <div class="card" onclick="toggleInfo('menta')">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF9PtapmqT15po5XUTFGA0f9oKtvkAAospKw&s" alt="Menta">
+    <h2>Menta</h2>
+    <div class="sabias-que" id="menta" style="background:#d0fff8;">
+      <span class="close" onclick="closeInfo('menta', event)">&times;</span>
+      <ul>
+        <li>Refresca el aliento.</li>
+        <li>Alivia dolores.</li>
+        <li>Mejora digestión.</li>
+        <li>Despeja vías respiratorias.</li>
+        <li>Aumenta energía.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD ALOE VERA -->
+  <div class="card" onclick="toggleInfo('aloe')">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkcm_vqo-QoSPUXWtxZctsIBIcX4L5bUH1gA&s" alt="Aloe Vera">
+    <h2>Aloe Vera</h2>
+    <div class="sabias-que" id="aloe" style="background:#e0ffe6;">
+      <span class="close" onclick="closeInfo('aloe', event)">&times;</span>
+      <ul>
+        <li>Regenera piel.</li>
+        <li>Ayuda a cicatrizar.</li>
+        <li>Reduce inflamación.</li>
+        <li>Hidrata profundamente.</li>
+        <li>Alivia quemaduras.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CARD CALÉNDULA -->
+  <div class="card" onclick="toggleInfo('calendula')">
+    <img src="https://images.pexels.com/photos/16560412/pexels-photo-16560412/free-photo-of-campo-flores-jardin-prado.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="Caléndula">
+    <h2>Caléndula</h2>
+    <div class="sabias-que" id="calendula" style="background:#ffe0b3;">
+      <span class="close" onclick="closeInfo('calendula', event)">&times;</span>
+      <ul>
+        <li>Cuida piel irritada.</li>
+        <li>Propiedades antiinflamatorias.</li>
+        <li>Sana heridas pequeñas.</li>
+        <li>Reduce acné.</li>
+        <li>Calma irritaciones.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleInfo(id) {
+    const modals = document.querySelectorAll('.sabias-que');
+    modals.forEach(modal => {
+      if(modal.id !== id) modal.style.display = 'none';
+    });
+    document.getElementById(id).style.display = 'block';
+  }
+
+  function closeInfo(id, event) {
+    event.stopPropagation();
+    document.getElementById(id).style.display = 'none';
+  }
+
+  // Pétalos de cerezo
+  function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * window.innerWidth + "px";
+    petal.style.animationDuration = 10 + Math.random() * 7 + "s";
+    const size = 15 + Math.random() * 20;
+    petal.style.width = size + "px";
+    petal.style.height = size + "px";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 18000);
+  }
+  setInterval(createPetal, 400);
+</script>
+
+<!-- FOOTER -->
+<div class="footer-elements">
+  <div class="gato-container">
+    <img src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyeXc5bzU3ZHJqMmR1aWthejNpcTRxYXBwb2p2ZXFjMWhlbm42dG9uZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IRFQYGCokErS0/200w.gif" class="gato-bailando">
+  </div>
+  <p class="creado-por">Creado por Juan 2-1 TV 😎🌸</p>
+</div>
+
+</body>
+</html>
